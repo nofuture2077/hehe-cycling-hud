@@ -147,7 +147,8 @@ export const defaultTexts: HudTexts = {
 };
 
 // The overlay theme of a HUD block (HeheChat src/components/overlay/theme.ts): a CSS color per role, a font family
-// ('default': the theme's own), corners ('none', 'small', 'round' or 'pill') and the text shadow ('on' or 'off')
+// ('default': the theme's own), corners ('none', 'small', 'round' or 'pill'), the text shadow ('on' or 'off') and
+// rolling numbers
 export interface HudLook {
   colors: Record<'text' | 'muted' | 'background' | 'card' | 'accent' | 'accent2' | 'accent3' | 'onAccent', string>;
   // headlines and values; labels and units, running text (sent by HeheChat since it has them, the font before)
@@ -156,6 +157,8 @@ export interface HudLook {
   textFont?: string;
   radius: string;
   shadow: string;
+  // whether the numbers roll digit by digit to a new value (the theme's 'Rolling numbers')
+  rolling?: boolean;
 }
 
 export interface TrackStyle {
