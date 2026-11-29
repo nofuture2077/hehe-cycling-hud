@@ -159,6 +159,8 @@ export interface HudLook {
   shadow: string;
   // whether the numbers roll digit by digit to a new value (the theme's 'Rolling numbers')
   rolling?: boolean;
+  // whether every digit is as wide, also in a font whose digits differ (the theme's 'Monospaced numbers', on unless off)
+  evenDigits?: boolean;
 }
 
 export interface TrackStyle {
