@@ -94,10 +94,10 @@ function useDemoWeather(on: boolean) {
 }
 
 // the preview rides the slope too, so the streamer sees the altimeter scroll and the run number turn into a lift
-// ticket: a run down (RIDE_S seconds), then the lift back up (LIFT_S seconds), the run number one more each time
-const RIDE_S = 12;
-const LIFT_S = 8;
-const DROP_M = 144;
+// ticket: down the run the altitude drops with the speed (a slope of about 17°, 0 to 3 m a second), where the speed
+// comes to a stop a fast chairlift takes the rider back up (LIFT_MS m a second), then the next run, its number one more
+const SLOPE = 0.3;
+const LIFT_MS = 5;
 
 // The preview's speed, one step a second: it builds up 1 to 2 km/h a step to a cruising speed, wanders there a little
 // slower and a little faster, brakes down to 0, stands for a moment and builds up again
@@ -119,28 +119,43 @@ function nextSpeed({ speed, phase, left, target }: DemoSpeed): DemoSpeed {
   return left > 1 ? { speed: 0, phase, left: left - 1, target } : { speed: 0, phase: 'build', left: 0, target: Math.round(between(28, 40)) };
 }
 
+type DemoRide = { speed: DemoSpeed; altitudeM: number; elevationLossM: number; runCount: number; onLift: boolean };
+
+function nextRide(ride: DemoRide): DemoRide {
+  const { altitudeM, elevationLossM, runCount, onLift } = ride;
+  if (onLift) {
+    const top = demoData.altitudeM;
+    return altitudeM + LIFT_MS >= top
+      ? { ...ride, altitudeM: top, onLift: false, runCount: runCount + 1, speed: { speed: 0, phase: 'build', left: 0, target: Math.round(between(28, 40)) } }
+      : { ...ride, altitudeM: altitudeM + LIFT_MS };
+  }
+  const speed = nextSpeed(ride.speed);
+  if (speed.phase === 'stop') return { ...ride, speed: { ...speed, speed: 0 }, onLift: true };
+  const drop = (speed.speed / 3.6) * SLOPE;
+  return { ...ride, speed, altitudeM: altitudeM - drop, elevationLossM: elevationLossM + drop };
+}
+
 function useDemoRide(on: boolean) {
-  const [second, setSecond] = useState(0);
-  const [speed, setSpeed] = useState<DemoSpeed>({ speed: 0, phase: 'build', left: 0, target: 34 });
+  const [ride, setRide] = useState<DemoRide>({
+    speed: { speed: 0, phase: 'build', left: 0, target: 34 },
+    altitudeM: demoData.altitudeM,
+    elevationLossM: demoData.elevationLossM,
+    runCount: demoData.runCount,
+    onLift: false,
+  });
 
   useEffect(() => {
     if (!on) return;
-    const timer = setInterval(() => {
-      setSecond((s) => s + 1);
-      setSpeed(nextSpeed);
-    }, 1000);
+    const timer = setInterval(() => setRide(nextRide), 1000);
     return () => clearInterval(timer);
   }, [on]);
 
-  const lap = Math.floor(second / (RIDE_S + LIFT_S));
-  const at = second % (RIDE_S + LIFT_S);
-  const onLift = at >= RIDE_S;
   return {
-    onLift,
-    runCount: demoData.runCount + lap,
-    altitudeM: onLift ? demoData.altitudeM - DROP_M + ((at - RIDE_S) * DROP_M) / LIFT_S : demoData.altitudeM - (at * DROP_M) / RIDE_S,
-    speedKmh: Math.round(speed.speed * 10) / 10,
-    elevationLossM: demoData.elevationLossM + lap * DROP_M + (onLift ? DROP_M : (at * DROP_M) / RIDE_S),
+    onLift: ride.onLift,
+    runCount: ride.runCount,
+    altitudeM: Math.round(ride.altitudeM * 10) / 10,
+    speedKmh: Math.round(ride.speed.speed * 10) / 10,
+    elevationLossM: Math.round(ride.elevationLossM),
   };
 }
 
