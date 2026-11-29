@@ -146,7 +146,7 @@ function textsFromConfig(source: Record<string, unknown> | undefined): HudTexts 
 function lookFromConfig(source: Record<string, unknown> | undefined): HudLook | null {
   const look = source?.cyclingHudLook;
   if (!look || typeof look !== 'object') return null;
-  const { colors, font, labelFont, textFont, radius, shadow } = look as Record<string, unknown>;
+  const { colors, font, labelFont, textFont, radius, shadow, rolling } = look as Record<string, unknown>;
   if (!colors || typeof colors !== 'object') return null;
   return {
     colors: colors as HudLook['colors'],
@@ -155,6 +155,7 @@ function lookFromConfig(source: Record<string, unknown> | undefined): HudLook | 
     textFont: typeof textFont === 'string' ? textFont : undefined,
     radius: typeof radius === 'string' ? radius : 'small',
     shadow: typeof shadow === 'string' ? shadow : 'on',
+    rolling: rolling === true,
   };
 }
 

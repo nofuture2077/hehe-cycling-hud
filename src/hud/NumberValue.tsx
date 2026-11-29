@@ -1,4 +1,5 @@
 import styles from './NumberValue.module.css';
+import { Rolling } from './RollingDigits';
 
 export function NumberValue({
   n,
@@ -16,16 +17,16 @@ export function NumberValue({
     // instead of the superscript-decimal styling used for plain fractional values
     return (
       <span className={styles.wrap}>
-        {Math.trunc(n)}
+        <Rolling text={Math.trunc(n)} />
         <span className={separator ? undefined : styles.decimal}>
           {separator}
-          {String(decimal).padStart(2, '0')}
+          <Rolling text={String(decimal).padStart(2, '0')} />
         </span>
       </span>
     );
   }
 
-  if (digits === 0) return <>{Math.round(n)}</>;
+  if (digits === 0) return <Rolling text={Math.round(n)} />;
 
   const [int, dec] = n.toLocaleString('de-DE', {
     minimumFractionDigits: digits,
@@ -34,8 +35,10 @@ export function NumberValue({
 
   return (
     <span className={styles.wrap}>
-      {int}
-      <span className={styles.decimal}>{dec}</span>
+      <Rolling text={int} />
+      <span className={styles.decimal}>
+        <Rolling text={dec} />
+      </span>
     </span>
   );
 }
