@@ -99,6 +99,15 @@ const RIDE_S = 12;
 const LIFT_S = 8;
 const DROP_M = 144;
 
+// The speed down a run: off the lift at its speed, up to about 42 km/h mid-run and braking at the bottom, a little slower
+// in every turn (one every 4 s), so it never jumps more than a skier speeds up or brakes in a second
+const LIFT_KMH = 15;
+function runSpeed(at: number) {
+  const run = 27 * Math.sin((Math.PI * at) / RIDE_S);
+  const turn = 1 - 0.1 * (1 - Math.cos((2 * Math.PI * at) / 4)) / 2;
+  return Math.round((LIFT_KMH + run * turn) * 10) / 10;
+}
+
 function useDemoRide(on: boolean) {
   const [second, setSecond] = useState(0);
 
@@ -115,7 +124,7 @@ function useDemoRide(on: boolean) {
     onLift,
     runCount: demoData.runCount + lap,
     altitudeM: onLift ? demoData.altitudeM - DROP_M + ((at - RIDE_S) * DROP_M) / LIFT_S : demoData.altitudeM - (at * DROP_M) / RIDE_S,
-    speedKmh: onLift ? 18 : 34 + 9 * Math.sin(second),
+    speedKmh: onLift ? LIFT_KMH : runSpeed(at),
     elevationLossM: demoData.elevationLossM + lap * DROP_M + (onLift ? DROP_M : (at * DROP_M) / RIDE_S),
   };
 }

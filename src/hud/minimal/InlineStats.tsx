@@ -4,6 +4,7 @@ import { METRIC_COLORS } from './metrics';
 import type { HudContext } from '../context';
 import { weatherParts } from '../weather';
 import styles from './InlineStats.module.css';
+import { Rolling } from '../RollingDigits';
 
 // location as a single line of plain text ("🇩🇪 Zugspitze · ☀ 18° · 14:32") - honors the same
 // visible.location* flags LocationChip does, just without the chip
@@ -56,11 +57,11 @@ export function StatsLine({ ctx, skipRemainingDistance = false }: { ctx: HudCont
     <div className={styles.stats}>
       {visible.distance && (
         <Stat glyph="→" color={METRIC_COLORS.distance}>
-          {fmt(visible.split ? data.splitDistanceKm : data.distanceKm, 1)}
+          <Rolling text={fmt(visible.split ? data.splitDistanceKm : data.distanceKm, 1)} />
           <span className={styles.unit}>{config.texts.unitKm}</span>
           {visible.split && (
             <span className={styles.secondary}>
-              / {fmt(data.distanceKm, 1)}
+              / <Rolling text={fmt(data.distanceKm, 1)} />
             </span>
           )}
         </Stat>
@@ -68,24 +69,24 @@ export function StatsLine({ ctx, skipRemainingDistance = false }: { ctx: HudCont
       {visibility.showElevation && (
         <>
           <Stat glyph="↑" color={METRIC_COLORS.elev}>
-            {fmt(visible.split ? data.splitElevationGainM : data.elevationGainM)}
+            <Rolling text={fmt(visible.split ? data.splitElevationGainM : data.elevationGainM)} />
             <span className={styles.unit}>{config.texts.unitM}</span>
           </Stat>
           <Stat glyph="↓" color={METRIC_COLORS.hr}>
-            {fmt(visible.split ? data.splitElevationLossM : data.elevationLossM)}
+            <Rolling text={fmt(visible.split ? data.splitElevationLossM : data.elevationLossM)} />
             <span className={styles.unit}>{config.texts.unitM}</span>
           </Stat>
         </>
       )}
       {visibility.showGpxRemainingDistance && !skipRemainingDistance && (
         <Stat glyph="⚑" color={METRIC_COLORS.distance}>
-          {fmt(gpx.remainingDistanceKm, 1)}
+          <Rolling text={fmt(gpx.remainingDistanceKm, 1)} />
           <span className={styles.unit}>{config.texts.unitKm} {config.texts.toGo}</span>
         </Stat>
       )}
       {visibility.showGpxRemainingElevation && (
         <Stat glyph="⤒" color={METRIC_COLORS.elev}>
-          {fmt(gpx.remainingElevationGainM)}
+          <Rolling text={fmt(gpx.remainingElevationGainM)} />
           <span className={styles.unit}>{config.texts.unitM} {config.texts.toClimb}</span>
         </Stat>
       )}

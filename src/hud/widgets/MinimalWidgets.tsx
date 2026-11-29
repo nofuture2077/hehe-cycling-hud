@@ -8,6 +8,7 @@ import { LocationLine, StatsLine } from '../minimal/InlineStats';
 import { METRIC_COLORS, primaryMetric, vitalMetrics } from '../minimal/metrics';
 import { useRouteProgress } from '../minimal/route';
 import type { HudContext } from '../context';
+import { Rolling } from '../RollingDigits';
 
 // widgets for the panel-less float/rings/ribbon layouts - deliberately share nothing visual with
 // the chip/gauge widgets, only the data/visibility logic (via minimal/metrics.ts and core)
@@ -61,7 +62,7 @@ export function MetricRibbonWidget({ ctx }: { ctx: HudContext }) {
       key: 'distance',
       color: METRIC_COLORS.distance,
       percent: route ? route.percent : 100,
-      value: fmt(config.visible.split ? data.splitDistanceKm : data.distanceKm, 1),
+      value: <Rolling text={fmt(config.visible.split ? data.splitDistanceKm : data.distanceKm, 1)} />,
       unit: config.texts.unitKm,
       label: config.texts.distance,
     });
@@ -73,7 +74,7 @@ export function MetricRibbonWidget({ ctx }: { ctx: HudContext }) {
       key: 'elevation',
       color: METRIC_COLORS.elev,
       percent: (route || gpx.goalElevationM > 0) && total > 0 ? (climbed / total) * 100 : 100,
-      value: fmt(climbed),
+      value: <Rolling text={fmt(climbed)} />,
       unit: config.texts.unitM,
       label: config.texts.climbed,
     });
