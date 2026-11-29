@@ -6,6 +6,7 @@ import weatherStyles from '../WeatherIcon.module.css';
 import type { HudContext } from '../context';
 import type { ClusterProps, LayoutWidgets } from './registry';
 import styles from './alpine.module.css';
+import { Rolling } from '../RollingDigits';
 
 const Logo = getWidget('logo');
 
@@ -64,7 +65,7 @@ function Altimeter({ ctx }: { ctx: HudContext }) {
       </div>
       <div className={styles.tag}>
         <Num fits="8.888" label="after">
-          {fmt(altitude)}
+          <Rolling text={fmt(altitude)} />
         </Num>
         <span className={styles.tagUnit}>{config.texts.unitM}</span>
       </div>
@@ -160,7 +161,7 @@ function Dek({ ctx }: { ctx: HudContext }) {
     <WeatherIcon condition={data.weatherCondition} isDaylight={data.isDaylight} />
   );
   const temperature = visible.locationTemperature && data.temperatureC != null && (
-    <Num fits="-88°" label="before">{`${Math.round(data.temperatureC)}°`}</Num>
+    <Num fits="-88°" label="before"><Rolling text={`${Math.round(data.temperatureC)}°`} /></Num>
   );
   if (icon || temperature) {
     parts.push(
@@ -173,7 +174,7 @@ function Dek({ ctx }: { ctx: HudContext }) {
   if (visible.locationFeelsLike && data.feelsLikeC != null) {
     parts.push(
       <>
-        {texts.feelsLike} <Num fits="-88°" label="before">{`${Math.round(data.feelsLikeC)}°`}</Num>
+        {texts.feelsLike} <Num fits="-88°" label="before"><Rolling text={`${Math.round(data.feelsLikeC)}°`} /></Num>
       </>,
     );
   }
@@ -190,14 +191,14 @@ function Dek({ ctx }: { ctx: HudContext }) {
           <path d="M12 3v18M6 9l6-6 6 6" />
         </svg>
         <Num fits={`88–88 ${texts.unitKmh}`} label="before">
-          {`${Math.round(data.windKmh)}${gust ? `–${Math.round(data.windGustKmh!)}` : ''} ${texts.unitKmh}`}
+          <Rolling text={`${Math.round(data.windKmh)}${gust ? `–${Math.round(data.windGustKmh!)}` : ''} ${texts.unitKmh}`} />
         </Num>
       </>,
     );
   }
   if (visible.locationHumidity && data.humidity != null) {
     parts.push(
-      <Num fits="888%" label="before">{`${Math.round(data.humidity * 100)}%`}</Num>,
+      <Num fits="888%" label="before"><Rolling text={`${Math.round(data.humidity * 100)}%`} /></Num>,
     );
   }
   if (visible.locationLocalTime && data.localTime) parts.push(<Num fits="88:88" label="before">{data.localTime}</Num>);
@@ -225,13 +226,13 @@ function Speed({ ctx }: { ctx: HudContext }) {
     <div className={styles.speedRow}>
       <div className={`${styles.speed} ${hidden ? styles.hidden : ''}`}>
         <span className={styles.speedValue}>
-          <Num fits="88" label="after">{fmt(Math.max(0, data.speedKmh))}</Num>
+          <Num fits="88" label="after"><Rolling text={fmt(Math.max(0, data.speedKmh))} /></Num>
         </span>
         <span className={styles.sticker}>{texts.unitKmh}</span>
         {config.visible.showMax && (
           <span className={styles.max}>
             <span className={styles.maxLabel}>{texts.max}</span>
-            <Num fits="88" label="before">{fmt(data.maxSpeedKmh)}</Num>
+            <Num fits="88" label="before"><Rolling text={fmt(data.maxSpeedKmh)} /></Num>
           </span>
         )}
       </div>
@@ -266,7 +267,7 @@ function Facts({ ctx }: { ctx: HudContext }) {
           {i > 0 && <span className={styles.slash}>/</span>}
           <b>
             <Num fits={fits} label="after">
-              {value}
+              <Rolling text={value} />
             </Num>
           </b>
           {label}

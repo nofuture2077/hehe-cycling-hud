@@ -3,12 +3,13 @@ import { NumberValue } from '../NumberValue';
 import { fmt } from '../format';
 import type { MetricDescriptor } from './metrics';
 import styles from './Metric.module.css';
+import { Rolling } from '../RollingDigits';
 
 // plain "42,7" rather than NumberValue's superscript decimal, which reads too busy at light
 // weights - NumberValue is only used for clock-style values (pause mm:ss)
 export function MetricValue({ m }: { m: MetricDescriptor }) {
   if (m.decimal !== undefined) return <NumberValue n={m.value} decimal={m.decimal} separator={m.separator} />;
-  return <>{fmt(m.value, m.digits)}</>;
+  return <Rolling text={fmt(m.value, m.digits)} />;
 }
 
 // a bare value + unit (+ optional label/dot) with no surrounding panel - the basic text block

@@ -3,6 +3,7 @@ import { fmt } from './format';
 import { NumberValue } from './NumberValue';
 import { defaultTexts } from '../core/types';
 import styles from './Chips.module.css';
+import { Rolling } from './RollingDigits';
 
 export function StatsCard({
   showDistance,
@@ -77,7 +78,7 @@ export function StatsCard({
               <IconElevationUp />
             </span>
             <span className={styles.value}>
-              {fmt(Math.max(0, split ? splitElevationGainM : elevationGainM))}
+              <Rolling text={fmt(Math.max(0, split ? splitElevationGainM : elevationGainM))} />
               <span className={styles.unit}>{unitM}</span>
             </span>
           </div>
@@ -86,7 +87,7 @@ export function StatsCard({
               <IconElevationDown />
             </span>
             <span className={styles.value}>
-              {fmt(Math.max(0, split ? splitElevationLossM : elevationLossM))}
+              <Rolling text={fmt(Math.max(0, split ? splitElevationLossM : elevationLossM))} />
               <span className={styles.unit}>{unitM}</span>
             </span>
           </div>
@@ -96,7 +97,7 @@ export function StatsCard({
                 <IconFlag />
               </span>
               <span className={styles.value}>
-                {fmt(Math.max(0, remainingElevationGainM))}
+                <Rolling text={fmt(Math.max(0, remainingElevationGainM))} />
                 <span className={styles.unit}>{unitM}</span>
               </span>
             </div>

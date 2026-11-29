@@ -5,8 +5,9 @@ import { createContext, useContext } from 'react';
 export const RollingContext = createContext(false);
 
 const COLUMN = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+const GAP = '0.6em';
 
-// One digit: the column 0 to 9 slides to it. The hidden digit gives the place its size and baseline, clip-path (unlike
+// One digit: the column 0 to 9 slides to it, one digit and a gap a step. The hidden digit gives the place its size and baseline, clip-path (unlike
 // overflow) keeps that baseline, and lets the text shadow out at the sides.
 function Digit({ digit }: { digit: number }) {
   return (
@@ -26,7 +27,9 @@ function Digit({ digit }: { digit: number }) {
           left: 0,
           display: 'flex',
           flexDirection: 'column',
-          transform: `translateY(-${digit * 10}%)`,
+          // Apart by GAP, so no digit's glyph reaches into the place of the one beside it (fonts draw beyond their line)
+          gap: GAP,
+          transform: `translateY(calc((100% + ${GAP}) * ${-digit / 10}))`,
           transition: 'transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1)',
         }}
       >
@@ -42,8 +45,9 @@ function Digit({ digit }: { digit: number }) {
 // ones when the number gets longer.
 function RollingDigits({ text }: { text: string }) {
   const chars = [...text];
+  // One box, so a parent that lays out its children (flex) keeps the digits in a row
   return (
-    <>
+    <span style={{ display: 'inline-flex', whiteSpace: 'pre' }}>
       {chars.map((char, i) => {
         const place = chars.length - i;
         return /\d/.test(char) ? (
@@ -52,7 +56,7 @@ function RollingDigits({ text }: { text: string }) {
           <span key={`${place}${char}`}>{char}</span>
         );
       })}
-    </>
+    </span>
   );
 }
 
