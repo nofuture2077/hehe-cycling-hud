@@ -3,7 +3,7 @@ import { useGpxProgress } from '../core/useGpxProgress';
 import { useHudVisibility } from '../core/useHudVisibility';
 import { resolveTheme, loadThemeFont, isThemeFontReady } from './theme';
 import { lookStyle } from './look';
-import { RollingContext } from './RollingDigits';
+import { DigitsContext } from './RollingDigits';
 import { resolveLayout } from './layout';
 import { getLayout } from './layouts/registry';
 import WidgetLayout, { type HudWidgetId } from './layouts/widget';
@@ -69,9 +69,9 @@ export default function CyclingHud({
       data-look={config.look ? '' : undefined}
       style={{ ...lookStyle(config.look), ...(fontsReady ? {} : { visibility: 'hidden' }) }}
     >
-      <RollingContext.Provider value={config.look?.rolling === true}>
+      <DigitsContext.Provider value={{ rolling: config.look?.rolling === true, even: config.look?.evenDigits !== false }}>
         {widget ? <WidgetLayout ctx={ctx} layout={layout} widget={widget} slot={slot} /> : <Layout ctx={ctx} />}
-      </RollingContext.Provider>
+      </DigitsContext.Provider>
       <div className={styles.scanlines} />
     </div>
   );
