@@ -91,14 +91,19 @@ function Caption({ ctx, className }: ClusterProps) {
   );
 }
 
-// the live values on one thin bar in the theme's accent: a small label, the value and its unit each
+// the live values on one thin bar, in the theme's accent unless the block sets its colors: a small label, the value
+// and its unit each
 function Stripe({ ctx, className }: ClusterProps) {
+  const { stripeBackground, stripeColor } = ctx.config;
   const metrics = [primaryMetric(ctx), ...vitalMetrics(ctx)].filter((m) => m.visible);
   if (metrics.length === 0) return null;
 
   return (
     <div className={`${styles.gauges} ${className}`}>
-      <div className={styles.stripe}>
+      <div
+        className={styles.stripe}
+        style={{ background: stripeBackground || undefined, color: stripeColor || undefined }}
+      >
         {metrics.map((m) => (
           <span key={m.id} className={`${styles.metric} ${m.fading ? styles.fading : ''}`}>
             <span className={styles.label}>{m.label}</span>

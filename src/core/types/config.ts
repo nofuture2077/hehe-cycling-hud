@@ -68,6 +68,9 @@ export interface CyclingHudConfig {
   gpxMapRadius: number | null;
   // how the track map and elevation profile look
   trackStyle: TrackStyle;
+  // the colors of the stripe layout's bar, CSS colors; '' leaves them to the theme (accent, text on accent)
+  stripeBackground?: string;
+  stripeColor?: string;
   // colors, font, corners and shadow of the theme of HeheChat's unified overlay, which take the place of the theme's
   // own; null in the standalone HUD
   look: HudLook | null;
@@ -230,6 +233,8 @@ export const defaultConfig: CyclingHudConfig = {
   goalElevationM: 0,
   gpxMapRadius: 50000,
   trackStyle: defaultTrackStyle,
+  stripeBackground: '',
+  stripeColor: '',
   look: null,
   texts: defaultTexts,
   locationName: '',

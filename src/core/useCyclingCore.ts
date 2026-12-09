@@ -822,6 +822,8 @@ export function useCyclingCore(settings: Record<string, unknown> | null = null):
     goalElevationM: thresholds.goalElevationM,
     gpxMapRadius,
     trackStyle: trackStyleFromConfig(source),
+    stripeBackground: typeof source?.cyclingHudStripeBackground === 'string' ? source.cyclingHudStripeBackground : '',
+    stripeColor: typeof source?.cyclingHudStripeColor === 'string' ? source.cyclingHudStripeColor : '',
     look: lookFromConfig(source),
     texts: textsFromConfig(source),
     locationName: typeof source?.cyclingHudLocationName === 'string' ? source.cyclingHudLocationName.trim() : '',
