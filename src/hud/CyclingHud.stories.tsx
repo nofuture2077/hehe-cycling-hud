@@ -205,6 +205,10 @@ export const VividRibbon: Story = {
   args: { config: vividConfig('ribbon'), data: vividData },
 };
 
+export const VividStripe: Story = {
+  args: { config: vividConfig('stripe'), data: vividData },
+};
+
 // a snowboarder in Zermatt, on what a snowboard stream mostly shows: deep blue sky above, white snow below
 const alpineData: CyclingData = {
   ...sampleData,
