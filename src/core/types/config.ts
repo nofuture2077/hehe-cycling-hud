@@ -68,7 +68,8 @@ export interface CyclingHudConfig {
   gpxMapRadius: number | null;
   // how the track map and elevation profile look
   trackStyle: TrackStyle;
-  // the colors of the stripe layout's bar, CSS colors; '' leaves them to the theme (accent, text on accent)
+  // the colors of the stripe layout's bar or caption, CSS colors; '' leaves them to the theme (the bar: accent, text
+  // on accent; the caption: no background, text)
   stripeBackground?: string;
   stripeColor?: string;
   // colors, font, corners and shadow of the theme of HeheChat's unified overlay, which take the place of the theme's

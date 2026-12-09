@@ -52,10 +52,11 @@ function details({ data, config, visibility, gpx }: HudContext): ReactNode[] {
   return parts;
 }
 
-// the ride info as a news caption: two lines of plain type in a corner, the place above, the rest below
+// the ride info as a news caption: two lines of plain type in a corner, the place above, the rest below, on the
+// block's background if it sets one
 function Caption({ ctx, className }: ClusterProps) {
   const { data, config } = ctx;
-  const { visible } = config;
+  const { visible, stripeBackground, stripeColor } = config;
   const place = visible.location
     ? [visible.locationCity && data.city, visible.locationRegion && data.region, visible.locationCountry && data.country]
         .filter(Boolean)
@@ -69,7 +70,10 @@ function Caption({ ctx, className }: ClusterProps) {
   return (
     <div className={`${styles.caption} ${className}`}>
       <Logo ctx={ctx} />
-      <div className={styles.lines}>
+      <div
+        className={styles.lines}
+        style={{ background: stripeBackground || undefined, color: stripeColor || undefined }}
+      >
         {(place || flag) && (
           <div className={styles.place}>
             {flag && <span className={styles.flag}>{data.countryFlag}</span>}

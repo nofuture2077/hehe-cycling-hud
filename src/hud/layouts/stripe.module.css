@@ -12,6 +12,8 @@
   flex-direction: column;
   align-items: var(--hud-align, flex-start);
   gap: 6px;
+  padding: 6px calc(12px + var(--look-room, 0) * 80px);
+  border-radius: var(--hud-glass-radius, 0);
   color: var(--hud-text, #fff);
   font-family: var(--hud-font-family);
   font-weight: var(--hud-font-weight-bold, 700);
