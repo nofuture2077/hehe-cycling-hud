@@ -1,0 +1,122 @@
+/* stripe layout: a caption of plain type and one thin bar, like a news channel's lower third */
+
+.caption {
+  display: flex;
+  flex-direction: var(--hud-row, row);
+  align-items: center;
+  --hud-logo-height: 64px;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--hud-align, flex-start);
+  gap: 6px;
+  padding: 6px calc(12px + var(--look-room, 0) * 80px);
+  border-radius: var(--hud-glass-radius, 0);
+  color: var(--hud-text, #fff);
+  font-family: var(--hud-font-family);
+  font-weight: var(--hud-font-weight-bold, 700);
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-shadow: var(--hud-text-shadow, 0 1px 3px rgba(0, 0, 0, 0.7));
+}
+
+.place {
+  font-size: 30px;
+}
+
+.flag {
+  margin-right: 10px;
+}
+
+.details {
+  display: flex;
+  align-items: baseline;
+  font-family: var(--hud-label-font-family);
+  font-size: 22px;
+}
+
+.sep {
+  margin: 0 10px;
+  color: var(--hud-muted, rgba(255, 255, 255, 0.6));
+}
+
+.gauges {
+  display: flex;
+  justify-content: var(--hud-align, flex-start);
+}
+
+.stripe {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 calc(22px + var(--look-room, 0) * 56px);
+  border-radius: var(--hud-glass-radius, 0);
+  background: var(--hud-accent, #f4ef8f);
+  color: var(--hud-on-accent, #111);
+  font-family: var(--hud-font-family);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 30px;
+  font-weight: var(--hud-font-weight-semibold, 600);
+  line-height: 1;
+  transition: opacity 0.6s ease;
+}
+
+.metric + .metric {
+  margin-left: 22px;
+  padding-left: 22px;
+  border-left: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+
+.fading {
+  opacity: 0;
+}
+
+.label,
+.unit {
+  font-family: var(--hud-label-font-family);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+.label {
+  text-transform: uppercase;
+}
+
+/* where the clusters sit in the full layout - a single widget (layouts/widget.tsx) leaves these out */
+.topRight {
+  position: absolute;
+  top: 48px;
+  right: 56px;
+  --hud-align: flex-end;
+  --hud-row: row-reverse;
+  --hud-logo-margin: 0 0 0 16px;
+}
+
+.bottomLeft {
+  position: absolute;
+  bottom: 44px;
+  left: 56px;
+}
+
+.bottomRight {
+  position: absolute;
+  bottom: 120px;
+  right: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+}
