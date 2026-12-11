@@ -215,12 +215,13 @@ function Dek({ ctx }: { ctx: HudContext }) {
   );
 }
 
-// the speed in huge type with its unit as a sticker slapped on it, the day's top speed beside it
+// the speed in huge type with its unit as a sticker slapped on it, the day's top speed beside it; it stays at 0 when
+// the rider stops, gone only during a break
 function Speed({ ctx }: { ctx: HudContext }) {
   const { data, config, visibility } = ctx;
   const { texts } = config;
   if (!config.visible.speed) return null;
-  const hidden = !visibility.showSpeed || visibility.speedFading;
+  const hidden = visibility.showPause;
 
   return (
     <div className={styles.speedRow}>
