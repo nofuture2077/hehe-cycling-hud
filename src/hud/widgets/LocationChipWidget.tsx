@@ -18,6 +18,7 @@ export function LocationChipWidget({ ctx }: { ctx: HudContext }) {
       showFlag={visible.locationFlag}
       weather={weatherParts(ctx.data, visible, ctx.config.texts, '°C')}
       showLocalTime={visible.locationLocalTime}
+      separator={ctx.config.texts.separator}
     />
   );
 }
