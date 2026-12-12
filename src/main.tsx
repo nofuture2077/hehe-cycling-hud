@@ -1,6 +1,6 @@
 import { Component, type ReactNode, useEffect, useState } from 'react';
 import ReactDOM from 'react-dom/client';
-import { type CyclingData, useCyclingCore } from './core';
+import { type CyclingData, type GpxTrack, useCyclingCore } from './core';
 import { getLayout } from './hud/registry';
 import { isHudWidget } from './hud/layouts/widget';
 import { useVersionCheck } from './hooks/useVersionCheck';
@@ -63,6 +63,20 @@ const demoData: CyclingData = {
   powerWatts: 215,
   sessionMaxHeartRateBpm: 171,
   sessionMaxPowerWatts: 480,
+};
+
+// the preview's track while none is picked, so the track map and the elevation profile show too: a winding road
+// that climbs and drops again, as GPX like a picked track
+const DEMO_TRACK: GpxTrack = {
+  id: 'demo',
+  filename: 'demo.gpx',
+  content: `<gpx><trk><trkseg>${Array.from({ length: 120 }, (_, i) => {
+    const t = (i / 119) * 1.6 * Math.PI;
+    const lat = 47.26 + 0.03 * Math.sin(t) + 0.006 * Math.sin(5 * t);
+    const lon = 11.39 + 0.05 * Math.cos(t) + 0.004 * Math.cos(7 * t);
+    const ele = 600 + 250 * Math.sin(t * 1.25) + 40 * Math.sin(6 * t);
+    return `<trkpt lat="${lat.toFixed(5)}" lon="${lon.toFixed(5)}"><ele>${ele.toFixed(1)}</ele></trkpt>`;
+  }).join('')}</trkseg></trk></gpx>`,
 };
 
 // the preview goes through the weather icons, one every few seconds, so the streamer sees each of them
@@ -290,7 +304,7 @@ function CyclingRoot() {
           data={data ?? (isPreview ? { ...demoData, ...demoWeather, ...demoRide } : previewData)}
           config={config}
           pause={pause}
-          gpxTrack={gpxTrack}
+          gpxTrack={gpxTrack ?? (isPreview ? DEMO_TRACK : null)}
           logo={logo}
           widget={widget}
           slot={slot}
