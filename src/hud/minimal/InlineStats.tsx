@@ -28,7 +28,7 @@ export function LocationLine({ ctx }: { ctx: HudContext }) {
       {flag && <span className={styles.flag}>{data.countryFlag}</span>}
       {parts.map((p, i) => (
         <span key={i}>
-          {i > 0 && <span className={styles.sep}>·</span>}
+          {i > 0 && <span className={styles.sep}>{config.texts.separatorDot}</span>}
           {p}
         </span>
       ))}

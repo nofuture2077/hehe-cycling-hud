@@ -14,6 +14,7 @@ export function LocationChip({
   showCountry = false,
   showFlag = true,
   showLocalTime = false,
+  separator = '-',
 }: {
   city: string;
   region: string;
@@ -27,12 +28,14 @@ export function LocationChip({
   showFlag?: boolean;
   showLocalTime?: boolean;
   weather?: ReactNode[];
+  // between the place and each part after it
+  separator?: string;
 }) {
   const place = [showCity && city, showRegion && region, showCountry && country]
     .filter(Boolean)
     .join(', ');
   const flag = showFlag && countryFlag ? countryFlag : undefined;
-  // Local time and the weather parts each after a dash, unless nothing comes before; '—' only while nothing else shows
+  // Local time and the weather parts each after the separator (a dash), unless nothing comes before; '—' only while nothing else shows
   const extras = [showLocalTime && localTime, ...weather].filter(Boolean);
   const text = place || (extras.length === 0 && !flag ? '—' : '');
 
@@ -44,7 +47,7 @@ export function LocationChip({
       {text && <span className={styles.text}>{text}</span>}
       {extras.map((extra, i) => (
         <span key={i} className={styles.value}>
-          {(text || i > 0) && <>&nbsp;- </>}
+          {(text || i > 0) && <>&nbsp;{separator}{separator && ' '}</>}
           {extra}
         </span>
       ))}

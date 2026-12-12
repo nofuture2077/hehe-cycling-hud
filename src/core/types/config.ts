@@ -101,6 +101,11 @@ export interface HudTexts {
   toGo: string;
   toClimb: string;
   feelsLike: string;
+  // between the parts of the location and the weather: the chip's (cockpit, default, netrunner), the dot of float and
+  // stripe, alpine's slash
+  separator: string;
+  separatorDot: string;
+  separatorSlash: string;
   altitude: string;
   vertical: string;
   runs: string;
@@ -132,6 +137,9 @@ export const defaultTexts: HudTexts = {
   toGo: 'to go',
   toClimb: 'to climb',
   feelsLike: 'feels',
+  separator: '-',
+  separatorDot: '·',
+  separatorSlash: '/',
   altitude: 'Altitude',
   vertical: 'Vertical',
   runs: 'Run Nº',

@@ -207,7 +207,7 @@ function Dek({ ctx }: { ctx: HudContext }) {
     <div className={styles.dek}>
       {parts.map((part, i) => (
         <span key={i}>
-          {i > 0 && <span className={styles.slash}>/</span>}
+          {i > 0 && <span className={styles.slash}>{texts.separatorSlash}</span>}
           {part}
         </span>
       ))}

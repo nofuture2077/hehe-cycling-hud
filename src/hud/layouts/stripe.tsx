@@ -84,7 +84,7 @@ function Caption({ ctx, className }: ClusterProps) {
           <div className={styles.details}>
             {rest.map((part, i) => (
               <span key={i}>
-                {i > 0 && <span className={styles.sep}>·</span>}
+                {i > 0 && <span className={styles.sep}>{config.texts.separatorDot}</span>}
                 {part}
               </span>
             ))}
